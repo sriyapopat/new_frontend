@@ -1,0 +1,87 @@
+{
+  "theme": "Dark",
+  "archetype": "Jewel & Luxury with Swiss High-Contrast (Premium Enterprise SOC)",
+  "color_palette": {
+    "background": "bg-zinc-950",
+    "surface": "bg-zinc-900/60",
+    "surface_hover": "hover:bg-zinc-800/80",
+    "border": "border-zinc-800",
+    "primary_accent": "bg-cyan-500",
+    "text_primary": "text-zinc-100",
+    "text_secondary": "text-zinc-400",
+    "status": {
+      "high_risk": "text-rose-500 bg-rose-500/10 border-rose-500/20",
+      "medium_risk": "text-amber-500 bg-amber-500/10 border-amber-500/20",
+      "safe": "text-emerald-500 bg-emerald-500/10 border-emerald-500/20"
+    }
+  },
+  "typography": {
+    "heading_font": "font-sans tracking-tight",
+    "body_font": "font-sans",
+    "metric_font": "font-mono tracking-tighter",
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl font-semibold text-white",
+      "h2": "text-2xl sm:text-3xl font-medium text-zinc-100",
+      "h3": "text-lg sm:text-xl font-medium text-zinc-100",
+      "kpi_value": "text-4xl sm:text-5xl font-mono font-light tracking-tighter text-white",
+      "overline": "text-xs font-mono uppercase tracking-[0.2em] text-zinc-500"
+    }
+  },
+  "layout_and_spacing": {
+    "dashboard_grid": "grid-cols-1 md:grid-cols-3 xl:grid-cols-4 gap-6",
+    "card_padding": "p-6",
+    "container_max_width": "max-w-[1600px] mx-auto",
+    "sidebar_width": "w-64"
+  },
+  "component_guidelines": {
+    "cards": "Glassmorphism: Use `bg-zinc-900/60 backdrop-blur-xl border border-white/5 shadow-2xl rounded-2xl`. Never use solid flat grays.",
+    "buttons": "Flat style with subtle hover lift. Primary: `bg-zinc-100 text-zinc-900 hover:bg-white`. Danger: `bg-rose-500 text-white`.",
+    "inputs_and_filters": "Dark translucent fields: `bg-zinc-950 border border-white/10 rounded-lg focus:ring-1 focus:ring-cyan-500 focus:border-cyan-500 text-sm px-3 py-2`.",
+    "tables": "Dense rows, left-aligned. Header with `text-xs uppercase tracking-wider text-zinc-500 bg-zinc-950/50`. Hover state on rows: `hover:bg-white/5`. Stick to 'Control Room Grid' density.",
+    "charts": "Recharts. Use `<defs>` to create gradient fills (e.g., from cyan-500/40 to transparent). Use `strokeWidth={3}` for lines. Tooltips must be custom dark cards (`bg-zinc-900 border border-white/10 p-3 rounded-lg backdrop-blur-md`). Hide default axis lines, use subtle dashed cartesian grids.",
+    "badges": "Pill shaped, subtle glowing border. Example: `px-2.5 py-0.5 rounded-full text-xs font-medium border`.",
+    "animations": "Use framer-motion for mount animations (fade + slide up). Add `animate-pulse` or a custom ping to high-risk indicator dots. Hover states on cards should have subtle `-translate-y-1` and enhanced shadow."
+  },
+  "pages_and_features": {
+    "login": "Minimalist centered card. Use the dark grid background image as full-screen cover (`bg-cover bg-center`). Glassmorphism login form in center with branding.",
+    "dashboard_hero": "Large top section. Should include live monitoring feel—animated KPI counters and small sparkline trends inside the cards. Must feature 'Glowing risk indicators'.",
+    "transactions_table": "Include Search, filters, pagination. Clicking a row opens a Drawer/Slide-over modal with deep-dive analytics on the transaction.",
+    "alerts_feed": "Live stream style narrow list. High-risk alerts should have a red pulsating dot next to them.",
+    "risk_heatmap_and_vendors": "Include a vendor risk ranking list widget and a donut chart for categories. Must feel data-dense."
+  },
+  "media": {
+    "background_textures": [
+      {
+        "url": "https://images.unsplash.com/photo-1771873679931-992e80181419?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzR8MHwxfHNlYXJjaHwxfHxkYXJrJTIwZ3JpZCUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzc4NDQyMTg1fDA&ixlib=rb-4.1.0&q=85",
+        "category": "login_background",
+        "description": "Abstract grid pattern for the login page background cover"
+      }
+    ],
+    "avatars": [
+      {
+        "url": "https://images.unsplash.com/photo-1560250097-0b93528c311a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDV8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdHxlbnwwfHx8fDE3Nzg0NDIxNTN8MA&ixlib=rb-4.1.0&q=85",
+        "category": "user_avatar",
+        "description": "User profile picture for top navbar"
+      }
+    ]
+  },
+  "technical_requirements": {
+    "icons": "lucide-react (for sleek minimal UI icons)",
+    "charts": "recharts",
+    "routing": "react-router-dom",
+    "testing": "All interactive elements MUST include `data-testid` (e.g., `data-testid='login-button'`)"
+  },
+  "instructions_to_main_agent": [
+    "Build a pure frontend React app with Vite/Tailwind in the /app/frontend folder.",
+    "Setup routing with react-router-dom with a Login view and a protected Dashboard layout.",
+    "Implement context API for mock Auth state.",
+    "Implement the Dashboard with a Sidebar (left) and Top Navbar.",
+    "Ensure dark mode is perfectly executed with `bg-zinc-950` as the root background, ignoring default light mode for now, or using a robust toggle.",
+    "Do not use generic Shadcn components out of the box if they look like default light Vercel—override them with dark mode styling, glassmorphism, and border-white/5.",
+    "For Recharts, use ResponsiveContainer and style axes, grids, and tooltips heavily so they blend perfectly into the dark UI.",
+    "Implement a drawer/modal for the transaction table details view.",
+    "Make sure the interface is visually dense, avoiding large empty spaces, matching the 'Control Room' grid pattern.",
+    "Do not use space grotesk for fonts. Stick to standard sans and mono.",
+    "Add `data-testid` attributes to every button, link, and major interactive element."
+  ]
+}
